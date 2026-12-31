@@ -75,6 +75,7 @@ export default function Contact() {
                 <div className="mt-12 border-t border-ink/20 pt-6">
                   <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/45">Direct contact</h2>
                   {siteConfig.contactEmail && <a className="mt-4 block break-all font-display text-xl underline decoration-ink/20 underline-offset-4" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>}
+                  {siteConfig.phoneNumber && <a className="mt-3 block font-display text-lg underline decoration-ink/20 underline-offset-4" href={`tel:+91${siteConfig.phoneNumber}`}>+91 {siteConfig.phoneNumber}</a>}
                   {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent("contact", { method: "whatsapp" })} className="mt-5 inline-block border border-ink px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.12em]">Open WhatsApp</a>}
                 </div>
               )}

@@ -9,6 +9,8 @@ import { PrivacyPolicy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import Performance from "./pages/Performance";
 import Social from "./pages/Social";
+import FieldMarketing from "./pages/FieldMarketing";
+import Results from "./pages/Results";
 
 function RoutedPages() {
   const location = useLocation();
@@ -21,6 +23,8 @@ function RoutedPages() {
             <Route path="/" element={<Home />} />
             <Route path="/performance-marketing" element={<Performance />} />
             <Route path="/social-media-marketing" element={<Social />} />
+            <Route path="/field-marketing" element={<FieldMarketing />} />
+            <Route path="/results" element={<Results />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/careers" element={<Careers />} />

@@ -11,17 +11,21 @@ const services = [
   { title: "Meta Advertising", copy: "Campaign structuring, audience development and creative testing across Facebook and Instagram, aligned to the action your business needs.", tags: ["Campaign architecture", "Audience testing"] },
   { title: "Google Advertising", copy: "Search and other relevant Google campaign formats built around intent, query quality, landing-page continuity and measured actions.", tags: ["Search intent", "Query review"] },
   { title: "Lead Generation", copy: "Acquisition journeys that consider lead quality from the start—from the promise in the ad to the questions asked in the form.", tags: ["Lead journeys", "Qualification"] },
+  { title: "E-commerce Advertising", copy: "Paid acquisition planning for relevant product, catalogue and retargeting opportunities when an e-commerce offer and measurement setup are ready.", tags: ["Product focus", "Purchase journey"] },
   { title: "Conversion Tracking", copy: "A practical measurement setup covering meaningful actions, platform configuration and the limitations of attribution.", tags: ["Event planning", "Attribution clarity"] },
-  { title: "Campaign Optimisation", copy: "Ongoing review of audience, placement, query, creative and journey signals to guide the next test or budget decision.", tags: ["Creative iteration", "Budget decisions"] },
-  { title: "Creative Strategy", copy: "Angles, hooks, formats and message hierarchies designed for paid environments—not creative made as an afterthought.", tags: ["Messaging angles", "Test roadmaps"] },
+  { title: "Landing Page Optimisation", copy: "Review message continuity, friction and clear next steps from advertising to the page that receives the traffic.", tags: ["Message match", "Conversion friction"] },
+  { title: "Creative Strategy and Testing", copy: "Angles, hooks, formats and message hierarchies designed for paid environments—not creative made as an afterthought.", tags: ["Messaging angles", "Test roadmaps"] },
+  { title: "Campaign Reporting and Optimisation", copy: "Regular account review, practical reporting and measured changes to targeting, creative, budget and the customer journey.", tags: ["Observations", "Next actions"] },
 ];
 
 const approach = [
   { name: "Research", copy: "Understand the offer, customer, economics, sales journey and existing evidence." },
-  { name: "Plan", copy: "Define the channel roles, measurement plan, creative priorities and testing logic." },
-  { name: "Launch", copy: "Build campaigns and checks carefully, with responsibilities and events verified." },
-  { name: "Optimise", copy: "Read signal quality, remove waste and develop creative based on what emerges." },
-  { name: "Scale", copy: "Increase investment only where the account evidence and business capacity support it." },
+  { name: "Strategy", copy: "Define channel roles, measurement, creative priorities and testing logic." },
+  { name: "Campaign Setup", copy: "Build structure, audiences, assets and tracking checks with clear ownership." },
+  { name: "Launch", copy: "Release the campaign with responsible access and a documented activation check." },
+  { name: "Monitoring", copy: "Watch delivery, lead or sales quality, tracking integrity and spending pace." },
+  { name: "Optimisation", copy: "Develop creative and adjust targeting or budgets based on useful evidence." },
+  { name: "Reporting", copy: "Explain platform metrics, business signals and the next practical decision." },
 ];
 
 const faqs = [
@@ -36,8 +40,8 @@ const faqs = [
 export default function Performance() {
   return (
     <>
-      <Seo title="Performance Marketing Agency Bengaluru | Vertex Group" description="Paid acquisition across Meta and Google, lead generation, conversion tracking and optimisation. Explore Vertex Group’s performance marketing approach and verified client result." path="/performance-marketing" schema={[{ "@context": "https://schema.org", "@type": "Service", name: "Performance Marketing", provider: { "@type": "Organization", name: "Vertex Group" }, areaServed: "IN", serviceType: "Performance marketing and paid advertising" }]} />
-      <PageHero eyebrow="Vertex Performance" title={<>Turn attention<br />into <span className="text-red">acquisition.</span></>} copy="We build and optimise paid advertising systems that help businesses reach the right audience, generate qualified leads and drive measurable growth." primary={{ label: "Discuss Your Campaign", to: "/contact?service=Performance%20Marketing&intent=campaign-discussion" }} secondary={{ label: "How We Work", to: "#approach" }} />
+      <Seo title="Performance Marketing Agency Bengaluru | Vertex Group" description="Paid acquisition across Meta and Google, lead generation, conversion tracking and optimisation. Explore Vertex Group’s performance marketing approach." path="/performance-marketing" schema={[{ "@context": "https://schema.org", "@type": "Service", name: "Performance Marketing", provider: { "@type": "Organization", name: "Vertex Group" }, areaServed: "IN", serviceType: "Performance marketing and paid advertising" }]} />
+      <PageHero eyebrow="Vertex Performance" title={<>Turn advertising into a measurable <span className="text-red">acquisition system.</span></>} copy="We connect paid media, creative testing and conversion measurement to help businesses attract qualified customers and make better advertising decisions." primary={{ label: "Discuss Your Campaign", to: "/contact?service=Performance%20Marketing&intent=campaign-discussion" }} secondary={{ label: "Explore Our Approach", to: "#approach" }} />
 
       <section className="bg-paper py-20 sm:py-28 lg:py-32">
         <div className="shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
@@ -56,7 +60,7 @@ export default function Performance() {
       <section id="approach" className="bg-ink py-20 text-white sm:py-28 lg:py-32">
         <div className="shell">
           <SectionHeading light eyebrow="Our approach" title="Build the evidence. Then build the scale." copy="Five connected stages, with the pace and depth adapted to the maturity of your account and the decisions at stake." />
-          <div className="mt-14 grid gap-px bg-white/10 md:grid-cols-5">{approach.map((step, index) => <Reveal key={step.name} delay={index * 0.07} className="h-full"><article className="relative h-full bg-ink py-7 pr-5 md:px-5 lg:px-7"><span className="font-display text-xs text-red">0{index + 1}</span><h3 className="mt-10 font-display text-2xl tracking-[-0.03em]">{step.name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{step.copy}</p></article></Reveal>)}</div>
+          <div className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-7">{approach.map((step, index) => <Reveal key={step.name} delay={index * 0.07} className="h-full"><article className="relative h-full bg-ink py-7 pr-5 md:px-5 lg:px-5"><span className="font-display text-xs text-red">0{index + 1}</span><h3 className="mt-10 font-display text-xl tracking-[-0.03em]">{step.name}</h3><p className="mt-4 text-sm leading-6 text-white/45">{step.copy}</p></article></Reveal>)}</div>
         </div>
       </section>
 
@@ -76,6 +80,21 @@ export default function Performance() {
                   <p className="mt-3 text-sm leading-6 text-ink/55">{copy}</p>
                 </article>
               </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#e9edf4] py-20 sm:py-28 lg:py-32">
+        <div className="shell grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+          <SectionHeading eyebrow="Access and ownership" title="The client account stays client-owned." copy="The exact access arrangement is agreed before work begins." />
+          <div className="grid gap-px bg-ink/10 sm:grid-cols-3">
+            {[
+              ["Account ownership", "Business-owned ad accounts and access permissions remain in the client's control."],
+              ["Agency access", "Vertex receives only the permissions needed for agreed campaign responsibilities."],
+              ["Reporting", "The scope, cadence and commercial distinction between media spend and fees are documented."],
+            ].map(([title, copy], index) => (
+              <Reveal key={title} delay={index * 0.06} className="h-full"><article className="h-full bg-[#e9edf4] p-6"><span className="text-[10px] text-red">0{index + 1}</span><h3 className="mt-7 font-display text-xl">{title}</h3><p className="mt-3 text-sm leading-6 text-ink/55">{copy}</p></article></Reveal>
             ))}
           </div>
         </div>

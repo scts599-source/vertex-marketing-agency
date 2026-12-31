@@ -5,22 +5,24 @@ import { ButtonLink, Eyebrow } from "./ui";
 export function HomeHero() {
   const reduced = useReducedMotion();
   return (
-    <section className="relative flex min-h-[92svh] items-center overflow-hidden bg-ink text-white">
-      <img src={assetUrl("images/vertex-group-banner.jpg")} alt="" className="absolute inset-0 hidden h-full w-full object-contain object-center lg:block" fetchPriority="high" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_70%,rgba(37,99,235,0.13),transparent_42%),radial-gradient(ellipse_at_5%_95%,rgba(239,68,68,0.1),transparent_38%)] lg:hidden" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/35" />
-      <div className="shell relative z-10 py-32 sm:py-36">
+    <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-ink text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_70%,rgba(37,99,244,0.10),transparent_38%)]" />
+      <div className="shell relative z-10 grid items-center gap-10 py-28 sm:py-32 lg:grid-cols-[1.08fr_.92fr] lg:py-36">
         <motion.div className="max-w-3xl" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <Eyebrow light>Growth marketing · Bengaluru</Eyebrow>
-          <h1 className="max-w-3xl font-display text-[clamp(3.1rem,8.2vw,7rem)] font-medium leading-[0.94] tracking-[-0.06em]">Make your next stage of growth <span className="text-red">clearer.</span></h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">We connect brand positioning, paid acquisition and creative around one business goal—so you can make better marketing decisions with confidence.</p>
+          <Eyebrow light>PERFORMANCE MARKETING · SOCIAL MEDIA · FIELD MARKETING · BENGALURU</Eyebrow>
+          <h1 className="max-w-3xl font-display text-[clamp(3.1rem,7.5vw,6.8rem)] font-medium leading-[0.94] tracking-[-0.06em]">We turn marketing into measurable <span className="text-red">business growth.</span></h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">From strategic positioning and high-impact creatives to performance campaigns, we build marketing systems designed to attract customers and drive measurable results.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/contact?intent=growth-conversation" event="cta_click">Talk Through Your Growth Plan</ButtonLink>
-            <ButtonLink to="/#expertise" variant="outline">Explore Our Approach</ButtonLink>
+            <ButtonLink to="/contact?intent=growth-conversation" event="cta_click">LET’S GROW YOUR BUSINESS</ButtonLink>
+            <ButtonLink to="/#expertise" variant="outline">EXPLORE OUR SERVICES</ButtonLink>
           </div>
-          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/55 sm:gap-x-7">
-            <span>Clear scope</span><span>Honest reporting</span><span>No inflated promises</span>
+        </motion.div>
+        <motion.div className="relative mx-auto hidden aspect-[4/5] w-full max-w-lg overflow-hidden border border-white/10 lg:block" initial={reduced ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15, duration: 0.8 }}>
+          <img src={assetUrl("images/vertex-group-banner.jpg")} alt="Vertex Group marketing strategy and brand identity composition" className="h-full w-full object-cover object-center" fetchPriority="high" />
+          <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 border-t border-white/15 bg-ink/85 text-[9px] uppercase tracking-[0.14em] text-white/60 backdrop-blur">
+            <div className="border-r border-white/10 px-4 py-5">Position</div>
+            <div className="border-r border-white/10 px-4 py-5">Create</div>
+            <div className="px-4 py-5 text-red">Optimise</div>
           </div>
         </motion.div>
       </div>

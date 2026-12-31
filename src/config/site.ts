@@ -8,12 +8,13 @@ export const assetUrl = (path: string) => `${env.BASE_URL}${path}`;
 
 export const siteConfig = {
   name: "Vertex Group",
-  legalName: env.VITE_LEGAL_ENTITY_NAME || "[Legal entity name to be confirmed]",
-  siteUrl: (env.VITE_SITE_URL || "https://vertexgroup.example").replace(/\/$/, ""),
+  legalName: env.VITE_LEGAL_ENTITY_NAME || "",
+  siteUrl: (env.VITE_SITE_URL || "https://scts599-source.github.io/vertex-marketing-agency").replace(/\/$/, ""),
   city: "Bengaluru, India",
-  contactEmail: env.VITE_CONTACT_EMAIL || "",
+  contactEmail: env.VITE_CONTACT_EMAIL || "marketing@thevertexagency.com",
   applicationsEmail: env.VITE_APPLICATIONS_EMAIL || "",
   privacyEmail: env.VITE_PRIVACY_EMAIL || "",
+  phoneNumber: "7676203557",
   whatsappNumber: (env.VITE_WHATSAPP_NUMBER || "").replace(/\D/g, ""),
   formEndpoint: env.VITE_FORM_ENDPOINT || "",
   applicationEndpoint: env.VITE_APPLICATION_ENDPOINT || env.VITE_FORM_ENDPOINT || "",
@@ -32,6 +33,7 @@ export const siteConfig = {
     "Performance Marketing",
     "Social Media Marketing",
     "Both",
+    "Field Marketing / Experiential Marketing",
     "Other",
   ],
   defaultWhatsAppMessage:
@@ -51,8 +53,8 @@ export const hasApplicationDelivery = Boolean(
 
 export const navigation = [
   { label: "Home", to: "/" },
-  { label: "Performance", to: "/performance-marketing" },
-  { label: "Social Media", to: "/social-media-marketing" },
+  { label: "Services", to: "/#expertise" },
+  { label: "Results", to: "/results" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];

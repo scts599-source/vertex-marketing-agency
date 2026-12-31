@@ -7,8 +7,8 @@ import { assetUrl } from "../config/site";
 const services = [
   {
     number: "01",
-    title: "Performance Marketing",
-    copy: "Reach people with a reason to act. We plan paid campaigns, conversion journeys and measurement around the customers your business needs.",
+    title: "01. Vertex Performance",
+    copy: "Paid advertising, customer acquisition, lead generation, conversion tracking and campaign optimisation.",
     image: assetUrl("images/performance-strategy.jpg"),
     alt: "Campaign planning materials laid out for a strategy session",
     to: "/performance-marketing",
@@ -16,50 +16,79 @@ const services = [
   },
   {
     number: "02",
-    title: "Social Media & Brand",
-    copy: "Give people a clearer reason to remember you. We connect positioning, content and creative into a consistent brand presence.",
+    title: "02. Vertex Social",
+    copy: "Social media strategy, content production, creative direction, brand positioning and account management.",
     image: assetUrl("images/social-production.jpg"),
     alt: "A camera and lighting setup prepared for content production",
     to: "/social-media-marketing",
     link: "See how social builds brands",
   },
+  {
+    number: "03",
+    title: "03. Vertex Experiences",
+    copy: "Field marketing, experiential campaigns, brand activations and on-ground promotions.",
+    image: assetUrl("images/hero-engineered.jpg"),
+    alt: "A premium real-world brand experience concept",
+    to: "/field-marketing",
+    link: "Explore field marketing",
+  },
 ];
 
 const challenges = [
   {
-    title: "People don’t see what makes you different.",
-    copy: "Clarify who the brand is for, what it helps them do and why your offer deserves consideration.",
+    title: "Marketing spend has no clear return.",
+    copy: "Without a clear commercial target and useful measurement, budget decisions become expensive guesses.",
   },
   {
-    title: "Ads bring activity, not the right enquiries.",
-    copy: "Connect the campaign promise to the landing experience, lead quality and the way sales follows up.",
+    title: "Poor-quality leads are consuming the sales team.",
+    copy: "Weak audience, offer and qualification design can create volume without creating the right conversations.",
   },
   {
-    title: "Content and campaigns feel disconnected.",
-    copy: "Bring brand voice, creative direction and paid testing into one plan instead of separate streams of work.",
+    title: "Weak positioning leaves the brand interchangeable.",
+    copy: "When the difference is unclear, customers have little reason to choose you over a familiar alternative.",
+  },
+  {
+    title: "Social communication is inconsistent.",
+    copy: "Disconnected posts make recognition harder and prevent content from building a coherent brand memory.",
+  },
+  {
+    title: "Advertising and creative operate in separate directions.",
+    copy: "A strong campaign needs the message, format and landing journey to reinforce the same customer promise.",
+  },
+  {
+    title: "Campaign measurement does not inform decisions.",
+    copy: "Platform activity is not enough. Vertex connects meaningful signals, limitations and next actions to the business objective.",
   },
 ];
 
 const questions = [
   {
-    question: "What does brand positioning actually mean?",
-    answer: "Positioning is the clear place you want your brand to hold in a customer’s mind: who you serve, which need you meet, and what makes your approach relevant and distinct. It gives your messaging, content and campaigns a consistent point of view.",
+    question: "What services does Vertex offer?",
+    answer: "Vertex works across performance marketing, social media marketing and field or experiential marketing. Each engagement is shaped around the business objective; a client may choose one division independently.",
   },
   {
-    question: "How do you scale marketing without wasting budget?",
-    answer: "First check that important actions are tracked, leads or sales are worth pursuing, and the business can handle more demand. Then test improvements and increase investment in measured steps, watching the quality and economics—not just the volume of clicks.",
+    question: "How does Vertex approach performance marketing?",
+    answer: "We connect campaign strategy, paid media, creative testing, conversion measurement and optimisation. Research comes before launch, and budget moves follow evidence, customer quality and operational capacity.",
   },
   {
-    question: "Do I need performance marketing and social media?",
-    answer: "Not necessarily. The right mix depends on the business goal, audience and what is already working. We can focus on one discipline or connect both when that will better support the objective.",
+    question: "How is agency management charged?",
+    answer: "Agency fees are scoped separately from advertising spend or external production costs. The proposal identifies the responsibilities, reporting cadence and commercial terms for the engagement.",
   },
   {
-    question: "What should I have ready for a first conversation?",
-    answer: "A sense of what the business wants to achieve, who it wants to reach and what feels stuck is enough to begin. Existing campaigns, customer insights or performance data are useful if you have them, but you do not need a finished marketing plan.",
+    question: "Is advertising expenditure separate from agency fees?",
+    answer: "Yes. Media spend is paid to the relevant advertising platform, while agency fees cover Vertex's strategy and execution. Every proposal should make that distinction and any taxes or third-party costs clear.",
   },
   {
-    question: "Can an agency promise a fixed result?",
-    answer: "No responsible partner can guarantee a specific return or lead volume before understanding the offer, market, budget and sales process. We agree what to measure, explain what the evidence shows and make recommendations without hiding the limits.",
+    question: "How is campaign performance measured?",
+    answer: "We agree meaningful actions and reporting periods before execution. We distinguish platform metrics from attributed and verified business outcomes, and explain where attribution or data limitations remain.",
+  },
+  {
+    question: "Can I choose one division independently?",
+    answer: "Yes. Performance, social and field marketing can be scoped independently when that is the right first move. Divisions coordinate only when a connected brief creates clear value.",
+  },
+  {
+    question: "How does the onboarding process work?",
+    answer: "We begin by understanding the objective, audience, existing work and constraints. Then we define a practical strategy, scope, ownership and measurement plan before work is approved and implemented.",
   },
 ];
 
@@ -102,7 +131,7 @@ export default function Home() {
       <section id="expertise" className="border-t border-ink/10 bg-[#eceef2] py-20 sm:py-28 lg:py-32">
         <div className="shell">
           <SectionHeading eyebrow="Where we can help" title="Build a brand people remember. Make acquisition more deliberate." copy="Bring in the discipline your business needs now. Connect the two when the strategy calls for it." />
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 0.08}>
                 <article className="group flex h-full flex-col bg-ink text-white">
@@ -127,10 +156,10 @@ export default function Home() {
           <SectionHeading eyebrow="How we think" title="The work should answer a business question." copy="A few practical principles keep the plan grounded in your customers and the decisions your team needs to make." />
           <div className="mt-12 grid border-l border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Position before promotion", "Make the audience, value and reason to choose you clear before amplifying the message."],
-              ["Connect creative to intent", "Give each campaign and piece of content a clear role in the customer journey."],
-              ["Measure what matters", "Use relevant business outcomes and be candid about gaps in tracking or attribution."],
-              ["Scale when it makes sense", "Use evidence, customer quality and operational capacity to guide the next investment."],
+              ["Strategy before execution", "A clear objective prevents spend and creative effort from moving in unrelated directions."],
+              ["Creative backed by commercial objectives", "Creative earns attention, but it should also support a specific customer action or brand outcome."],
+              ["Measurement and transparent reporting", "Owners need to understand what worked, what did not and what evidence the conclusion is based on."],
+              ["Clear ownership and continuous improvement", "Responsibilities stay visible, while results and feedback inform the next practical improvement."],
             ].map(([title, copy], index) => (
               <Reveal key={title} delay={index * 0.05} className="h-full">
                 <article className="h-full border-b border-r border-ink/15 p-6 sm:p-7">
@@ -146,6 +175,23 @@ export default function Home() {
 
       <ProcessScene />
 
+      <section className="bg-ink py-20 text-white sm:py-28 lg:py-32">
+        <div className="shell grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <SectionHeading light eyebrow="Results and credibility" title="Evidence, without the guesswork." copy="Vertex will publish case studies only when the client context, period, measurement method and outcome can be verified." />
+          <div className="border-t border-white/15">
+            {[
+              ["Client context", "What was the business and challenge, and when did the work happen?"],
+              ["Execution", "What strategy, channels and creative were actually delivered?"],
+              ["Meaningful measurement", "What was measured, how was it attributed and what are the limits?"],
+            ].map(([title, copy], index) => (
+              <Reveal key={title} delay={index * 0.06}>
+                <article className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-[3rem_1fr]"><span className="text-[10px] text-red">0{index + 1}</span><div><h3 className="font-display text-xl">{title}</h3><p className="mt-2 text-sm leading-6 text-white/50">{copy}</p></div></article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-paper py-20 sm:py-28 lg:py-32">
         <div className="shell grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
           <div>
@@ -157,10 +203,10 @@ export default function Home() {
       </section>
 
       <FinalCta
-        eyebrow="Start with the real business question"
-        title={<>Let’s find the right next move for your growth.</>}
-        copy="Tell us what you want to achieve and what feels stuck. We’ll start with your context—not a pre-selected package."
-        button="Talk Through Your Growth Plan"
+        eyebrow="Start a conversation"
+        title={<>Your next stage of growth starts with the right strategy.</>}
+        copy="Tell us about your business, your objectives and the challenges you're trying to solve. Let's identify the right direction."
+        button="START A CONVERSATION"
         to="/contact?intent=growth-conversation"
       />
     </>

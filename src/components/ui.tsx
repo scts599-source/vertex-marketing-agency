@@ -108,8 +108,8 @@ export function PageHero({ eyebrow, title, copy, primary, secondary, children }:
       <img src={assetUrl("images/vertex-group-banner.jpg")} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-[68%_center] opacity-20 lg:block" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.12),transparent_55%)] lg:hidden" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/45" />
-      <div className="shell relative z-10 grid w-full items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
-        <div>
+      <div className={`shell relative z-10 grid w-full items-center gap-10 ${children ? "lg:grid-cols-[1.15fr_.85fr]" : ""}`}>
+        <div className={children ? "" : "max-w-5xl"}>
           <motion.div initial={reduced ? false : { opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
             <Eyebrow light>{eyebrow}</Eyebrow>
           </motion.div>

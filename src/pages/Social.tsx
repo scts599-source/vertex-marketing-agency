@@ -34,8 +34,8 @@ const concepts = [
 export default function Social() {
   return (
     <>
-      <Seo title="Social Media Marketing Agency Bengaluru | Vertex Group" description="Social media strategy, content creation, reels, design, calendars and account management from Vertex Group Bengaluru. Build a brand worth paying attention to." path="/social-media-marketing" schema={[{ "@context": "https://schema.org", "@type": "Service", name: "Social Media Marketing", provider: { "@type": "Organization", name: "Vertex Group" }, areaServed: "IN", serviceType: "Social media strategy and content creation" }]} />
-      <PageHero eyebrow="Vertex Social" title={<>Build a brand worth <span className="text-red">paying attention to.</span></>} copy="We turn brand identity, content strategy and creative execution into a consistent social media presence that attracts attention and builds customer trust." primary={{ label: "Build Your Brand", to: "/contact?service=Social%20Media%20Marketing&intent=social-project" }}>
+      <Seo title="Social Media Marketing Agency Bengaluru | Vertex Group" description="Social media strategy, content creation, reels, design, calendars and account management from Vertex Group Bengaluru. Build a brand people remember." path="/social-media-marketing" schema={[{ "@context": "https://schema.org", "@type": "Service", name: "Social Media Marketing", provider: { "@type": "Organization", name: "Vertex Group" }, areaServed: "IN", serviceType: "Social media strategy and content creation" }]} />
+      <PageHero eyebrow="Vertex Social" title={<>Build a brand people <span className="text-red">remember.</span></>} copy="We combine brand positioning, creative direction and consistent content production to help businesses develop a distinctive social media presence." primary={{ label: "Build Your Brand", to: "/contact?service=Social%20Media%20Marketing&intent=social-project" }}>
         <div className="relative hidden aspect-[4/5] max-h-[580px] overflow-hidden border border-white/10 lg:block"><img src={assetUrl("images/social-production.jpg")} alt="A carefully lit content production set with a cinema camera" className="h-full w-full object-cover opacity-75" fetchPriority="high" /><div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" /><div className="absolute bottom-6 left-6 right-6 flex items-end justify-between border-t border-white/25 pt-4 text-[9px] uppercase tracking-[0.18em]"><span>Identity / Content / Trust</span><span className="text-red">Vertex Social</span></div></div>
       </PageHero>
 
@@ -78,6 +78,7 @@ export default function Social() {
         <div className="shell">
           <SectionHeading eyebrow="Our process" title="From brand understanding to a better next cycle." />
           <div className="mt-14 grid gap-0 md:grid-cols-5">{process.map((step, index) => <Reveal key={step.name} delay={index * 0.07}><article className="relative border-t border-ink/20 py-7 pr-6 md:min-h-64"><span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-red" /><span className="text-[10px] tracking-[0.16em] text-ink/40">0{index + 1}</span><h3 className="mt-8 font-display text-2xl tracking-[-0.03em]">{step.name}</h3><p className="mt-4 text-sm leading-6 text-ink/55">{step.copy}</p></article></Reveal>)}</div>
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-ink/55">Deliverables, approval stages and publishing responsibilities are agreed in scope. Content may require client approval before scheduling or publication; analysis is reported at the agreed review point.</p>
         </div>
       </section>
 

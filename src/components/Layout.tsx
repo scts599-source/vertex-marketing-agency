@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { assetUrl, navigation, siteConfig, whatsappUrl } from "../config/site";
+import { assetUrl, siteConfig, whatsappUrl } from "../config/site";
 import { analyticsConfigured, initialiseAnalytics, trackEvent, trackPageView } from "../lib/analytics";
 import { Arrow, ButtonLink, Wordmark } from "./ui";
 
@@ -68,6 +68,13 @@ function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const reduced = useReducedMotion();
+  const serviceRoutes = [
+    { label: "Performance Marketing", to: "/performance-marketing" },
+    { label: "Social Media Marketing", to: "/social-media-marketing" },
+    { label: "Field Marketing", to: "/field-marketing" },
+  ];
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [location.pathname]);
   useEffect(() => {
@@ -108,9 +115,20 @@ function Header() {
       <div className="shell flex h-[76px] items-center justify-between gap-6">
         <Link to="/" aria-label="Vertex Group home" className="relative z-50 shrink-0"><Wordmark /></Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
-          {navigation.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({ isActive }) => `relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-red after:transition-all ${isActive ? "text-white after:w-full" : "text-white/55 after:w-0 hover:text-white hover:after:w-full"}`}>{item.label}</NavLink>
-          ))}
+          <NavLink to="/" end className={({ isActive }) => `relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-red after:transition-all ${isActive ? "text-white after:w-full" : "text-white/55 after:w-0 hover:text-white hover:after:w-full"}`}>Home</NavLink>
+          <div className="relative" onMouseLeave={() => setServicesOpen(false)}>
+            <button ref={servicesButtonRef} type="button" onClick={() => setServicesOpen((current) => !current)} onKeyDown={(event) => event.key === "Escape" && setServicesOpen(false)} aria-expanded={servicesOpen} aria-controls="services-menu" className="relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] text-white/55 transition-colors hover:text-white">
+              Services
+            </button>
+            {servicesOpen && (
+              <div id="services-menu" className="absolute left-1/2 top-full w-72 -translate-x-1/2 border border-white/10 bg-ink p-2 shadow-2xl">
+                {serviceRoutes.map((item) => <NavLink key={item.to} to={item.to} className={({ isActive }) => `block px-4 py-3 text-sm ${isActive ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white"}`} onClick={() => setServicesOpen(false)}>{item.label}</NavLink>)}
+              </div>
+            )}
+          </div>
+          <NavLink to="/results" className={({ isActive }) => `relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-red after:transition-all ${isActive ? "text-white after:w-full" : "text-white/55 after:w-0 hover:text-white hover:after:w-full"}`}>Results</NavLink>
+          <NavLink to="/about" className={({ isActive }) => `relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-red after:transition-all ${isActive ? "text-white after:w-full" : "text-white/55 after:w-0 hover:text-white hover:after:w-full"}`}>About</NavLink>
+          <NavLink to="/contact" className={({ isActive }) => `relative py-3 text-[11px] font-medium uppercase tracking-[0.11em] transition-colors after:absolute after:bottom-1 after:left-0 after:h-px after:bg-red after:transition-all ${isActive ? "text-white after:w-full" : "text-white/55 after:w-0 hover:text-white hover:after:w-full"}`}>Contact</NavLink>
         </nav>
         <div className="hidden xl:block"><ButtonLink to="/contact" className="min-h-10 px-4 py-2" event="cta_click">Start a Project</ButtonLink></div>
         <button ref={menuButtonRef} type="button" onClick={() => setOpen(!open)} className="relative z-50 flex h-11 w-11 items-center justify-center border border-white/20 text-white xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"}>
@@ -121,9 +139,15 @@ function Header() {
         {open && (
           <motion.div id="mobile-menu" className="fixed inset-0 top-0 z-40 flex h-dvh flex-col bg-ink px-6 pb-8 pt-28 text-white xl:hidden" initial={reduced ? { opacity: 1 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
             <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center">
-              {navigation.map((item, index) => (
+              {[
+                { label: "Home", to: "/" },
+                ...serviceRoutes,
+                { label: "Results", to: "/results" },
+                { label: "About", to: "/about" },
+                { label: "Contact", to: "/contact" },
+              ].map((item, index) => (
                 <motion.div key={item.to} initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + index * 0.045 }}>
-                  <NavLink to={item.to} end={item.to === "/"} className={({ isActive }) => `flex items-center justify-between border-b border-white/10 py-3 font-display text-[clamp(1.8rem,7vw,3.2rem)] tracking-[-0.04em] ${isActive ? "text-red" : "text-white"}`}><span>{item.label}</span><span className="text-xs font-normal tracking-normal text-white/25">0{index + 1}</span></NavLink>
+                  <NavLink to={item.to} end={item.to === "/"} className={({ isActive }) => `flex items-center justify-between border-b border-white/10 py-3 font-display text-[clamp(1.65rem,6vw,3rem)] tracking-[-0.04em] ${isActive ? "text-red" : "text-white"}`}><span>{item.label}</span><span className="text-xs font-normal tracking-normal text-white/25">0{index + 1}</span></NavLink>
                 </motion.div>
               ))}
             </nav>
@@ -151,13 +175,14 @@ function Footer() {
             <ul className="mt-5 space-y-3 text-sm text-white/65">
               <li><Link className="transition-colors hover:text-white" to="/performance-marketing">Performance Marketing</Link></li>
               <li><Link className="transition-colors hover:text-white" to="/social-media-marketing">Social Media Marketing</Link></li>
-              <li><Link className="transition-colors hover:text-white" to="/about#experiences">Experiential Marketing</Link></li>
+              <li><Link className="transition-colors hover:text-white" to="/field-marketing">Field Marketing</Link></li>
             </ul>
           </div>
           <div>
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">Company</h2>
             <ul className="mt-5 space-y-3 text-sm text-white/65">
               <li><Link className="transition-colors hover:text-white" to="/about">About Vertex</Link></li>
+              <li><Link className="transition-colors hover:text-white" to="/results">Results</Link></li>
               <li><Link className="transition-colors hover:text-white" to="/careers">Careers</Link></li>
               <li><Link className="transition-colors hover:text-white" to="/contact">Contact</Link></li>
               <li><Link className="transition-colors hover:text-white" to="/privacy-policy">Privacy Policy</Link></li>
@@ -169,6 +194,7 @@ function Footer() {
             <p className="mt-5 text-sm leading-6 text-white/55">Tell us what needs to move: acquisition, brand attention, or both.</p>
             <Link to="/contact" className="group mt-6 inline-flex items-center gap-4 font-display text-xl text-white">Start a Project <span className="text-red transition-transform group-hover:translate-x-1"><Arrow /></span></Link>
             {siteConfig.contactEmail && <a href={`mailto:${siteConfig.contactEmail}`} className="mt-4 block break-all text-xs text-white/45 hover:text-white">{siteConfig.contactEmail}</a>}
+            {siteConfig.phoneNumber && <a href={`tel:+91${siteConfig.phoneNumber}`} className="mt-2 block text-xs text-white/45 hover:text-white">+91 {siteConfig.phoneNumber}</a>}
           </div>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-[10px] uppercase tracking-[0.12em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
