@@ -1,0 +1,6 @@
+# Keep this URL in sync with the deployed GitHub Pages site.
+User-agent: *
+Allow: /
+Disallow: /404
+
+Sitemap: https://scts599-source.github.io/vertex-marketing-agency/sitemap.xml
