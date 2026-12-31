@@ -7,7 +7,7 @@ import { assetUrl } from "../config/site";
 const services = [
   {
     number: "01",
-    title: "01. Vertex Performance",
+    title: "Vertex Performance",
     copy: "Paid advertising, customer acquisition, lead generation, conversion tracking and campaign optimisation.",
     image: assetUrl("images/performance-strategy.jpg"),
     alt: "Campaign planning materials laid out for a strategy session",
@@ -16,7 +16,7 @@ const services = [
   },
   {
     number: "02",
-    title: "02. Vertex Social",
+    title: "Vertex Social",
     copy: "Social media strategy, content production, creative direction, brand positioning and account management.",
     image: assetUrl("images/social-production.jpg"),
     alt: "A camera and lighting setup prepared for content production",
@@ -25,7 +25,7 @@ const services = [
   },
   {
     number: "03",
-    title: "03. Vertex Experiences",
+    title: "Vertex Experiences",
     copy: "Field marketing, experiential campaigns, brand activations and on-ground promotions.",
     image: assetUrl("images/hero-engineered.jpg"),
     alt: "A premium real-world brand experience concept",
@@ -175,17 +175,30 @@ export default function Home() {
 
       <ProcessScene />
 
-      <section className="bg-ink py-20 text-white sm:py-28 lg:py-32">
-        <div className="shell grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-          <SectionHeading light eyebrow="Results and credibility" title="Evidence, without the guesswork." copy="Vertex will publish case studies only when the client context, period, measurement method and outcome can be verified." />
-          <div className="border-t border-white/15">
+      <section className="overflow-hidden bg-ink py-16 text-white sm:py-20 lg:py-24">
+        <div className="shell">
+          <div className="grid gap-7 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
+            <SectionHeading light eyebrow="Built around your business" title="Different businesses. Different growth questions." copy="Marketing should fit the offer, audience and buying journey—not a one-size-fits-all playbook." />
+            <p className="max-w-xl text-sm leading-6 text-white/45 lg:justify-self-end">Examples of the business types we can support. These are not presented as a client list or as claims about previous results.</p>
+          </div>
+          <div className="mt-10 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Client context", "What was the business and challenge, and when did the work happen?"],
-              ["Execution", "What strategy, channels and creative were actually delivered?"],
-              ["Meaningful measurement", "What was measured, how was it attributed and what are the limits?"],
-            ].map(([title, copy], index) => (
-              <Reveal key={title} delay={index * 0.06}>
-                <article className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-[3rem_1fr]"><span className="text-[10px] text-red">0{index + 1}</span><div><h3 className="font-display text-xl">{title}</h3><p className="mt-2 text-sm leading-6 text-white/50">{copy}</p></div></article>
+              ["01", "Device care & repair", "iPhone and MacBook service businesses"],
+              ["02", "Clothing & fashion", "Independent clothing labels and retail brands"],
+              ["03", "Corporate businesses", "Private limited companies and B2B teams"],
+              ["04", "And more", "Bring us your audience, offer and next business goal"],
+            ].map(([number, title, copy], index) => (
+              <Reveal key={title} delay={index * 0.07} className="h-full">
+                <article className="group flex h-full min-h-48 flex-col justify-between bg-ink p-6 transition-colors duration-300 hover:bg-white/[0.04] sm:min-h-56 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold tracking-[0.16em] text-red">{number}</span>
+                    <span aria-hidden="true" className="h-px w-8 bg-white/25 transition-all duration-300 group-hover:w-12 group-hover:bg-red" />
+                  </div>
+                  <div className="mt-10">
+                    <h3 className="font-display text-xl font-medium leading-tight tracking-[-0.025em] sm:text-2xl">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-white/50">{copy}</p>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>

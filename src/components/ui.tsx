@@ -14,8 +14,8 @@ export function Arrow({ direction = "right" }: { direction?: "right" | "down" })
 
 export function Wordmark() {
   return (
-    <span className="relative block h-11 w-28 overflow-hidden sm:h-12 sm:w-32">
-      <img src={assetUrl("images/vertex-group-logo.jpg")} alt="" className="absolute left-1/2 top-1/2 h-[180%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2" />
+    <span className="block h-14 w-36">
+      <img src={assetUrl("images/vertex-group-brand.png")} alt="" className="h-full w-full object-contain" />
     </span>
   );
 }
@@ -73,7 +73,7 @@ export function SectionHeading({ eyebrow, title, copy, light = false, className 
   return (
     <Reveal className={className}>
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
-      <h2 className={`max-w-4xl font-display text-[clamp(2.2rem,5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] ${light ? "text-white" : "text-ink"}`}>{title}</h2>
+      <h2 className={`max-w-4xl font-display text-[clamp(2rem,4.6vw,4.2rem)] font-medium leading-[1] tracking-[-0.045em] ${light ? "text-white" : "text-ink"}`}>{title}</h2>
       {copy && <p className={`mt-6 max-w-2xl text-base leading-7 sm:text-lg ${light ? "text-white/60" : "text-ink/60"}`}>{copy}</p>}
     </Reveal>
   );
@@ -104,7 +104,7 @@ export function PageHero({ eyebrow, title, copy, primary, secondary, children }:
 }) {
   const reduced = useReducedMotion();
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-ink pb-16 pt-32 text-white sm:pb-20 sm:pt-36 lg:flex lg:min-h-[68vh] lg:items-center">
+    <section className="relative overflow-hidden border-b border-white/10 bg-ink pb-14 pt-28 text-white sm:pb-16 sm:pt-32 lg:flex lg:min-h-[min(68vh,720px)] lg:items-center lg:py-24">
       <img src={assetUrl("images/vertex-group-banner.jpg")} alt="" className="absolute inset-0 hidden h-full w-full object-cover object-[68%_center] opacity-20 lg:block" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.12),transparent_55%)] lg:hidden" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/45" />
@@ -113,8 +113,8 @@ export function PageHero({ eyebrow, title, copy, primary, secondary, children }:
           <motion.div initial={reduced ? false : { opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
             <Eyebrow light>{eyebrow}</Eyebrow>
           </motion.div>
-          <h1 className="max-w-5xl font-display text-[clamp(2.75rem,7vw,6.5rem)] font-medium leading-[0.94] tracking-[-0.055em]">
-            <span className="block overflow-hidden pb-2">
+          <h1 className="max-w-5xl font-display text-[clamp(2.4rem,6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.05em]">
+            <span className="block pb-2">
               <motion.span className="block" initial={reduced ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>{title}</motion.span>
             </span>
           </h1>
@@ -197,7 +197,7 @@ export function FinalCta({ eyebrow = "Your next stage", title, copy, button = "S
         <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">{eyebrow}</p>
           <div className="mt-8 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
-            <div><h2 className="max-w-5xl font-display text-[clamp(2.8rem,6.5vw,6.6rem)] font-medium leading-[0.93] tracking-[-0.055em]">{title}</h2>{copy && <p className="mt-6 max-w-xl text-base leading-7 text-white/65">{copy}</p>}</div>
+            <div><h2 className="max-w-5xl font-display text-[clamp(2.3rem,5.6vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.05em]">{title}</h2>{copy && <p className="mt-6 max-w-xl text-base leading-7 text-white/65">{copy}</p>}</div>
             <ButtonLink to={to} variant="red" className="w-full sm:w-auto" event="cta_click">{button}</ButtonLink>
           </div>
         </Reveal>

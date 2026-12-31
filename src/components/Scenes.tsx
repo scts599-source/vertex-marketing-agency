@@ -5,24 +5,48 @@ import { ButtonLink, Eyebrow } from "./ui";
 export function HomeHero() {
   const reduced = useReducedMotion();
   return (
-    <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-ink text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_70%,rgba(37,99,244,0.10),transparent_38%)]" />
-      <div className="shell relative z-10 grid items-center gap-10 py-28 sm:py-32 lg:grid-cols-[1.08fr_.92fr] lg:py-36">
-        <motion.div className="max-w-3xl" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <Eyebrow light>PERFORMANCE MARKETING · SOCIAL MEDIA · FIELD MARKETING · BENGALURU</Eyebrow>
-          <h1 className="max-w-3xl font-display text-[clamp(3.1rem,7.5vw,6.8rem)] font-medium leading-[0.94] tracking-[-0.06em]">We turn marketing into measurable <span className="text-red">business growth.</span></h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">From strategic positioning and high-impact creatives to performance campaigns, we build marketing systems designed to attract customers and drive measurable results.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/contact?intent=growth-conversation" event="cta_click">LET’S GROW YOUR BUSINESS</ButtonLink>
-            <ButtonLink to="/#expertise" variant="outline">EXPLORE OUR SERVICES</ButtonLink>
+    <section className="relative overflow-hidden bg-ink text-white">
+      <div className="pointer-events-none absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-red/10 blur-[120px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_55%,rgba(255,255,255,0.025)_55.1%,transparent_55.3%)]" />
+      <div className="shell relative z-10 grid items-center gap-8 pb-12 pt-28 sm:gap-10 sm:pb-16 sm:pt-32 lg:min-h-[calc(100svh-76px)] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:py-20">
+        <motion.div className="max-w-3xl" initial={reduced ? false : { opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+          <Eyebrow light>Performance marketing · Social media · Field marketing · Bengaluru</Eyebrow>
+          <h1 className="max-w-[13ch] font-display text-[clamp(2.5rem,5.4vw,5.6rem)] font-medium leading-[0.96] tracking-[-0.055em]">
+            We turn marketing into measurable <span className="text-red">business growth.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-7">
+            From strategic positioning and high-impact creatives to performance campaigns, we build marketing systems designed to attract customers and drive measurable results.
+          </p>
+          <motion.div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.6 }}>
+            <ButtonLink to="/contact?intent=growth-conversation" className="w-full sm:w-auto" event="cta_click">Let’s grow your business</ButtonLink>
+            <ButtonLink to="/#expertise" className="w-full sm:w-auto" variant="outline">Explore our services</ButtonLink>
+          </motion.div>
+          <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45 sm:mt-8">
+            <span>Clear strategy</span><span>Thoughtful creative</span><span>Honest measurement</span>
           </div>
         </motion.div>
-        <motion.div className="relative mx-auto hidden aspect-[4/5] w-full max-w-lg overflow-hidden border border-white/10 lg:block" initial={reduced ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15, duration: 0.8 }}>
-          <img src={assetUrl("images/vertex-group-banner.jpg")} alt="Vertex Group marketing strategy and brand identity composition" className="h-full w-full object-cover object-center" fetchPriority="high" />
-          <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 border-t border-white/15 bg-ink/85 text-[9px] uppercase tracking-[0.14em] text-white/60 backdrop-blur">
-            <div className="border-r border-white/10 px-4 py-5">Position</div>
-            <div className="border-r border-white/10 px-4 py-5">Create</div>
-            <div className="px-4 py-5 text-red">Optimise</div>
+        <motion.div
+          className="group relative mx-auto aspect-[16/10] w-full max-w-2xl overflow-hidden border border-white/10 bg-[#1a1e27] sm:aspect-[16/9] lg:aspect-[4/3] lg:max-h-[min(62vh,560px)]"
+          initial={reduced ? false : { opacity: 0, scale: 0.97, x: 20 }}
+          animate={reduced ? undefined : { opacity: 1, scale: 1, x: 0 }}
+          transition={{ delay: 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <motion.img
+            src={assetUrl("images/social-production.jpg")}
+            alt="A creator preparing camera lighting for a content shoot"
+            className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
+            fetchPriority="high"
+            initial={reduced ? false : { scale: 1.06 }}
+            animate={reduced ? undefined : { scale: 1 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-ink/10" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 border-t border-white/15 px-4 py-4 sm:px-6 sm:py-5">
+            <div>
+              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/55">Vertex Group · Bengaluru</p>
+              <p className="mt-1 font-display text-lg tracking-[-0.02em] sm:text-xl">Strategy, made tangible.</p>
+            </div>
+            <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.16em] text-red">Build with intent</span>
           </div>
         </motion.div>
       </div>
